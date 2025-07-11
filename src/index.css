@@ -34,6 +34,12 @@
     --ring: 45 85% 42%;
 
     --radius: 0.75rem;
+
+    /* Custom luxury colors */
+    --luxury-gold: 45 85% 42%;
+    --luxury-gold-dark: 42 78% 35%;
+    --luxury-charcoal: 220 13% 18%;
+    --luxury-cream: 32 12% 95%;
   }
 
   .dark {
@@ -83,11 +89,11 @@
 
 @layer components {
   .luxury-gradient {
-    background: linear-gradient(135deg, #1C1C1E 0%, #2C2C2E 100%);
+    background: linear-gradient(135deg, hsl(var(--luxury-charcoal)) 0%, hsl(220 13% 25%) 100%);
   }
 
   .gold-gradient {
-    background: linear-gradient(135deg, #D4AF37 0%, #F4E4A6 100%);
+    background: linear-gradient(135deg, hsl(var(--luxury-gold)) 0%, hsl(45 85% 55%) 100%);
   }
 
   .glass-effect {
@@ -102,5 +108,57 @@
 
   .text-shadow-luxury {
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-luxury-gold {
+    color: hsl(var(--luxury-gold));
+  }
+
+  .text-luxury-gold-dark {
+    color: hsl(var(--luxury-gold-dark));
+  }
+
+  .text-luxury-charcoal {
+    color: hsl(var(--luxury-charcoal));
+  }
+
+  .bg-luxury-gold {
+    background-color: hsl(var(--luxury-gold));
+  }
+
+  .bg-luxury-gold-dark {
+    background-color: hsl(var(--luxury-gold-dark));
+  }
+
+  .bg-luxury-charcoal {
+    background-color: hsl(var(--luxury-charcoal));
+  }
+
+  .bg-luxury-cream {
+    background-color: hsl(var(--luxury-cream));
+  }
+
+  .border-luxury-gold {
+    border-color: hsl(var(--luxury-gold));
+  }
+
+  .hover\:bg-luxury-gold:hover {
+    background-color: hsl(var(--luxury-gold));
+  }
+
+  .hover\:bg-luxury-gold-dark:hover {
+    background-color: hsl(var(--luxury-gold-dark));
+  }
+
+  .hover\:text-luxury-gold:hover {
+    color: hsl(var(--luxury-gold));
+  }
+
+  .hover\:text-luxury-gold-dark:hover {
+    color: hsl(var(--luxury-gold-dark));
+  }
+
+  .hover\:text-luxury-charcoal:hover {
+    color: hsl(var(--luxury-charcoal));
   }
 }

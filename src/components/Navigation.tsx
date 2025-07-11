@@ -11,6 +11,8 @@ const Navigation = () => {
 
   const navItems = [
     { name: "Accueil", path: "/" },
+    { name: "Menu", path: "/menu" },
+    { name: "À Propos", path: "/about" },
     { name: "Réservation", path: "/reservation" },
     { name: "Mon Compte", path: "/account" }
   ];

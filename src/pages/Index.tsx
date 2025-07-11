@@ -8,7 +8,10 @@ import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import MenuPreview from "@/components/MenuPreview";
 import StorySection from "@/components/StorySection";
+import ChefSection from "@/components/ChefSection";
+import GallerySection from "@/components/GallerySection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -16,9 +19,12 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       <HeroSection />
-      <MenuPreview />
       <StorySection />
+      <MenuPreview />
+      <ChefSection />
+      <GallerySection />
       <TestimonialsSection />
+      <ContactSection />
       <Footer />
     </div>
   );
