@@ -1,12 +1,25 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { ChevronDown, MapPin, Clock, Phone, Star, Quote } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import Navigation from "@/components/Navigation";
+import HeroSection from "@/components/HeroSection";
+import MenuPreview from "@/components/MenuPreview";
+import StorySection from "@/components/StorySection";
+import TestimonialsSection from "@/components/TestimonialsSection";
+import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <Navigation />
+      <HeroSection />
+      <MenuPreview />
+      <StorySection />
+      <TestimonialsSection />
+      <Footer />
     </div>
   );
 };
