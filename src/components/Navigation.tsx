@@ -53,6 +53,14 @@ const Navigation = () => {
             ))}
             <Button 
               asChild
+              variant="outline"
+              size="sm"
+              className="border-luxury-gold/30 text-luxury-gold hover:bg-luxury-gold hover:text-luxury-charcoal font-inter font-medium px-4 py-2 rounded-full transition-all duration-300"
+            >
+              <Link to="/dashboard">Dashboard</Link>
+            </Button>
+            <Button 
+              asChild
               className="bg-luxury-gold hover:bg-luxury-gold-dark text-luxury-charcoal font-inter font-semibold px-6 py-2 rounded-full transition-all duration-300 hover:scale-105"
             >
               <Link to="/reservation">Réserver</Link>
@@ -91,6 +99,16 @@ const Navigation = () => {
                   {item.name}
                 </Link>
               ))}
+              <Button 
+                asChild
+                variant="outline"
+                size="sm"
+                className="border-luxury-gold/30 text-luxury-gold hover:bg-luxury-gold hover:text-luxury-charcoal font-inter font-medium px-4 py-3 rounded-full w-fit"
+              >
+                <Link to="/dashboard" onClick={() => setIsOpen(false)}>
+                  Dashboard
+                </Link>
+              </Button>
               <Button 
                 asChild
                 className="bg-luxury-gold hover:bg-luxury-gold-dark text-luxury-charcoal font-inter font-semibold px-6 py-3 rounded-full w-fit"

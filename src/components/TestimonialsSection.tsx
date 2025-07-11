@@ -1,94 +1,153 @@
 
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Star, Quote } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 
 const TestimonialsSection = () => {
+  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+
   const testimonials = [
     {
-      name: "Marie Dubois",
-      role: "Critique Gastronomique",
-      content: "Une expérience transcendante. Chaque bouchée est un voyage sensoriel d'une rare intensité. L'Atelier redéfinit l'art culinaire français.",
+      name: "Marie-Claire Dubost",
+      role: "Critique Gastronomique - Le Figaro",
+      content: "Une expérience culinaire absolument remarquable. Le Chef Dubois maîtrise parfaitement l'art de sublimer les produits du terroir français avec une créativité saisissante.",
       rating: 5,
-      image: "https://images.unsplash.com/photo-1494790108755-2616b332c788?q=80&w=1974"
+      avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b0e5?q=80&w=150"
     },
     {
       name: "Jean-Pierre Martin",
       role: "Guide Michelin",
-      content: "Un temple de la gastronomie où la perfection technique rencontre une créativité sans limites. Service impeccable, cadre d'exception.",
+      content: "L'Atelier mérite amplement ses deux étoiles. L'harmonie des saveurs, la présentation artistique et le service impeccable en font une adresse incontournable de la capitale.",
       rating: 5,
-      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070"
+      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150"
     },
     {
-      name: "Sophie Laurent",
-      role: "Blogueuse Culinaire",
-      content: "L'Atelier n'est pas qu'un restaurant, c'est une œuvre d'art totale. L'harmonie parfaite entre saveurs, présentation et ambiance.",
+      name: "Sophie Moreau",
+      role: "Cliente Fidèle",
+      content: "Chaque visite à L'Atelier est un voyage culinaire unique. L'attention aux détails, l'accueil chaleureux et la qualité exceptionnelle des mets font de ce restaurant notre table de prédilection.",
       rating: 5,
-      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=2070"
+      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150"
+    },
+    {
+      name: "Antoine Lefevre",
+      role: "Chef Étoilé",
+      content: "Une technique irréprochable au service d'une créativité débordante. Antoine Dubois redéfinit les codes de la gastronomie française avec brio et élégance.",
+      rating: 5,
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150"
     }
   ];
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 6000);
+
+    return () => clearInterval(timer);
+  }, [testimonials.length]);
+
+  const nextTestimonial = () => {
+    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+  };
+
+  const prevTestimonial = () => {
+    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+  };
+
   return (
-    <section className="py-20 px-6 bg-white">
-      <div className="max-w-7xl mx-auto">
-        <motion.div 
-          className="text-center mb-16"
+    <section className="py-20 bg-luxury-cream">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Header */}
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
+          className="text-center mb-16"
         >
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-luxury-charcoal mb-4">
-            Ce qu'ils disent de nous
+          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-luxury-charcoal mb-6">
+            Témoignages
           </h2>
-          <p className="font-inter text-lg text-gray-600 max-w-2xl mx-auto">
-            Les avis de nos clients et des experts gastronomiques
+          <p className="font-inter text-lg text-gray-600 max-w-3xl mx-auto">
+            Les mots de nos invités et de la critique gastronomique témoignent 
+            de notre engagement envers l'excellence culinaire.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <motion.div
-              key={testimonial.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-              viewport={{ once: true }}
-            >
-              <Card className="h-full luxury-shadow hover:shadow-2xl transition-all duration-500 border-0 bg-luxury-cream">
-                <CardContent className="p-8">
-                  <div className="flex items-center mb-4">
-                    <Quote className="text-luxury-gold mr-2" size={24} />
-                    <div className="flex">
-                      {[...Array(testimonial.rating)].map((_, i) => (
-                        <Star key={i} className="text-luxury-gold fill-current" size={16} />
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <p className="font-inter text-gray-700 leading-relaxed mb-6 italic">
-                    "{testimonial.content}"
+        {/* Testimonial Carousel */}
+        <div className="relative">
+          <motion.div
+            key={currentTestimonial}
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="bg-white rounded-3xl p-8 md:p-12 luxury-shadow"
+          >
+            <div className="text-center">
+              {/* Quote Icon */}
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-luxury-gold/10 rounded-full mb-8">
+                <Quote className="text-luxury-gold" size={32} />
+              </div>
+
+              {/* Rating */}
+              <div className="flex justify-center mb-6">
+                {[...Array(testimonials[currentTestimonial].rating)].map((_, i) => (
+                  <Star key={i} className="text-luxury-gold fill-current" size={24} />
+                ))}
+              </div>
+
+              {/* Content */}
+              <blockquote className="font-inter text-lg md:text-xl text-gray-700 leading-relaxed mb-8 max-w-4xl mx-auto">
+                "{testimonials[currentTestimonial].content}"
+              </blockquote>
+
+              {/* Author */}
+              <div className="flex items-center justify-center space-x-4">
+                <img
+                  src={testimonials[currentTestimonial].avatar}
+                  alt={testimonials[currentTestimonial].name}
+                  className="w-16 h-16 rounded-full object-cover"
+                />
+                <div className="text-left">
+                  <h4 className="font-playfair text-xl font-semibold text-luxury-charcoal">
+                    {testimonials[currentTestimonial].name}
+                  </h4>
+                  <p className="font-inter text-gray-600">
+                    {testimonials[currentTestimonial].role}
                   </p>
-                  
-                  <div className="flex items-center">
-                    <img 
-                      src={testimonial.image}
-                      alt={testimonial.name}
-                      className="w-12 h-12 rounded-full object-cover mr-4"
-                    />
-                    <div>
-                      <div className="font-playfair font-semibold text-luxury-charcoal">
-                        {testimonial.name}
-                      </div>
-                      <div className="font-inter text-sm text-gray-600">
-                        {testimonial.role}
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Navigation Buttons */}
+          <button
+            onClick={prevTestimonial}
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white rounded-full luxury-shadow flex items-center justify-center text-luxury-charcoal hover:bg-luxury-gold hover:text-white transition-all duration-300"
+          >
+            <ChevronLeft size={24} />
+          </button>
+
+          <button
+            onClick={nextTestimonial}
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white rounded-full luxury-shadow flex items-center justify-center text-luxury-charcoal hover:bg-luxury-gold hover:text-white transition-all duration-300"
+          >
+            <ChevronRight size={24} />
+          </button>
+
+          {/* Dots Indicator */}
+          <div className="flex justify-center mt-8 space-x-2">
+            {testimonials.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentTestimonial(index)}
+                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  index === currentTestimonial
+                    ? "bg-luxury-gold"
+                    : "bg-gray-300 hover:bg-gray-400"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
